@@ -1,0 +1,416 @@
+{
+  "name": "Filter Data using conditions",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f6be43bc-1595-45f0-bf1c-b5e4397a903a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8dd8a019-28da-4123-b603-5e51d77f294a",
+              "leftValue": "={{ $json.Profession }}",
+              "rightValue": "=soc analyst",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "bd88408d-65d8-4281-ba4f-32c0160d4504",
+      "name": "Filter to SOC Analysts"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wYfiM_VoKw5fVNhtX0MglookCglkz-COzMlJp11VUoA",
+          "mode": "list",
+          "cachedResultName": "Database demo n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wYfiM_VoKw5fVNhtX0MglookCglkz-COzMlJp11VUoA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1001,
+          "mode": "list",
+          "cachedResultName": "People Directory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wYfiM_VoKw5fVNhtX0MglookCglkz-COzMlJp11VUoA/edit#gid=1001"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bff40b7d-dc14-41cc-9388-29c57d26f45f",
+      "name": "Get row(s) in google sheet 1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qxa4odKywpf9OuSB",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e5129164-4c34-4b9a-a287-d014996cab09",
+              "leftValue": "={{ $json.Country }}",
+              "rightValue": "Nigeria",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "7f258f4e-7748-4b19-b513-bb423fe5f4bf",
+              "leftValue": "={{ $json.Country }}",
+              "rightValue": "United States",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "55dee6c0-75ab-4a71-a8f7-93e533be0bf6",
+      "name": "If to check NG or US"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "New Employees",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "016a0b02-d9c1-4209-88f0-ca54012dbefd",
+      "name": "combine all to 1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc38cc8d-484d-4e1a-a2d5-1dadc0a82e66",
+              "name": "First Name",
+              "value": "={{ $json['First Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c0f573d6-412a-406f-9d21-d95a3765ca60",
+              "name": "Last Name",
+              "value": "={{ $json['Last Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f52dc830-6278-434e-bb52-9dacafa4f46a",
+              "name": "Country",
+              "value": "={{ $json.Country }}",
+              "type": "string"
+            },
+            {
+              "id": "ec10fc27-dd2c-42d5-aba4-21a3c35f6730",
+              "name": "Profession",
+              "value": "={{ $json.Profession }}",
+              "type": "string"
+            },
+            {
+              "id": "1893da3d-e71d-4067-aa73-cc89a2cda9b3",
+              "name": "Age",
+              "value": "={{ $json.Age }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "63346119-7abf-4805-afc6-47f893703e95",
+      "name": "NG/US SOC only"
+    },
+    {
+      "parameters": {
+        "sendTo": "bpaka09@gmail.com",
+        "subject": "New SOC Analyst Access Request – Nigeria & US Regions",
+        "emailType": "text",
+        "message": "=Hi Access Management Team,  Please provision regional system access for the following new SOC Analysts based on their country of residence:  {{ $json.employees.map(emp => `• ${emp['First Name']} ${emp['Last Name']} — ${emp.Country}`).join('\\n') }}  \n\nBest regards, \nEjiro Upaka (IT Onboarding Automation)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        -96
+      ],
+      "id": "1a19ab56-8a7b-4708-86e2-d31c07c5b718",
+      "name": "Send onboarding msg to Access mgnt Team",
+      "webhookId": "74041fdc-67e4-4fbe-8cb2-d48e2aaaddb9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aBVg7jGki2cMTCWf",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17f67e2b-da65-463e-9a24-1556a41a3368",
+              "name": "First Name",
+              "value": "={{ $json['First Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "076568bd-390a-4c93-9ee8-ed3bb6c4dd75",
+              "name": "Last Name",
+              "value": "={{ $json['Last Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7dc979f4-327e-44a7-9db3-4c65ec5c14b2",
+              "name": "Country",
+              "value": "={{ $json.Country }}",
+              "type": "string"
+            },
+            {
+              "id": "784c8ff4-a8de-4110-ae8d-e8504c7d2539",
+              "name": "Profession",
+              "value": "={{ $json.Profession }}",
+              "type": "string"
+            },
+            {
+              "id": "6341dbed-adbc-4c62-86b0-ebb4506c9189",
+              "name": "Age",
+              "value": "={{ $json.Age }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        96
+      ],
+      "id": "057cac15-8d2f-4593-b79e-5157c371a00f",
+      "name": "UK/Japan SOC only"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "Pending Onboarding UK/Japan Employees.csv",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        96
+      ],
+      "id": "eb6e4cde-84fa-4987-9c58-e2cf986a3c51",
+      "name": "Convert uk/Japan SOC to csv file"
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "5591411462",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "Here is the list of pending onboarding SOC Analysts outside Nigeria and the US."
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        1344,
+        96
+      ],
+      "id": "fe229e4a-7e81-4ca2-976c-bbd99fe8df92",
+      "name": "Send a document",
+      "webhookId": "819ef72e-7c3c-4ee2-bd8a-3fe9f7547b1c",
+      "credentials": {
+        "telegramApi": {
+          "id": "9SEwCAzyQftb05yu",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in google sheet 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter to SOC Analysts": {
+      "main": [
+        [
+          {
+            "node": "If to check NG or US",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in google sheet 1": {
+      "main": [
+        [
+          {
+            "node": "Filter to SOC Analysts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If to check NG or US": {
+      "main": [
+        [
+          {
+            "node": "NG/US SOC only",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UK/Japan SOC only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NG/US SOC only": {
+      "main": [
+        [
+          {
+            "node": "combine all to 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "combine all to 1": {
+      "main": [
+        [
+          {
+            "node": "Send onboarding msg to Access mgnt Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UK/Japan SOC only": {
+      "main": [
+        [
+          {
+            "node": "Convert uk/Japan SOC to csv file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert uk/Japan SOC to csv file": {
+      "main": [
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e27138d7-ac1e-4ff3-94c9-ce6f4767c828",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a19456ae2edc1cc683a800f2dc6d9c6e2bb631a93e6b096f279bd57874ca8160"
+  },
+  "nodeGroups": [],
+  "id": "RD4VfUxFsbPWUIuy",
+  "tags": []
+}
