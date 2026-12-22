@@ -9,14 +9,20 @@ Manually sorting employee spreadsheets to identify security hires and determine 
 <img width="1353" height="782" alt="image" src="https://github.com/user-attachments/assets/46e96384-f35c-47b7-9201-ca9d049c9029" />
 
 **Pipeline Overview**
-1.** Trigger & Data Ingestion:** Fetches raw employee records from a Google Sheets database.
+
+1.**Trigger & Data Ingestion:** Fetches raw employee records from a Google Sheets database.
+
 2. **Role Filtering (Filter Node)**: Isolates rows where Profession matches SOC Analyst.
+
 3. **Regional Routing (If Node):** Evaluates Country using OR logic (Nigeria OR United States) to split priority regions from other locations.
+
 4. **Data Sanitization (Edit Fields Node)**: Strips extraneous metadata, retaining only First Name, Last Name, and Country.
+
 5. **True Branch (Priority Regions — NG & US**):
 	• Aggregation (Aggregate Node): Bundles matching hires into a single list (employees) to prevent duplicate alert fatigue.
 	• Provisioning Alert (Gmail / Email Node): Sends one formatted summary email to the Access Management team.
-6.** False Branch (Other Regions)**:
+	
+6.**False Branch (Other Regions)**:
 	• File Generation (Convert to File Node): Compiles remaining records into pending onboarding employees.csv.
 	• Bot Dispatch (Telegram Node): Sends the .csv document directly to a designated Telegram chat/group for follow-up tracking.
 
@@ -41,13 +47,11 @@ D. filtered for SOC Analysts employees
 A. Added an If node using OR logic to check whether {{ $json.Country }} equals Nigeria or United States.
 <img width="1851" height="862" alt="image" src="https://github.com/user-attachments/assets/406db776-6af5-4d6c-9979-5eecb7e260b8" />
 
-**Step 3: Data Hygiene (Field Mapping)
-**
+**Step 3: Data Hygiene (Field Mapping)**
 A. Applied Edit Fields (Set) nodes on both branches with Include Other Input Fields disabled so downstream teams only receive necessary identifiers (First Name, Last Name, and Country).
 <img width="1851" height="779" alt="image" src="https://github.com/user-attachments/assets/e93ebc53-cfdc-4f17-b67a-245e31511c8b" />
 
-**Step 4: True Branch — Aggregated Access Management Email
-**
+**Step 4: True Branch — Aggregated Access Management Email**
 A. Used an Aggregate node (All Item Data Into a Single List) before the email step so the Access Management team receives a single, clean bulleted list of analysts requiring regional access.
 <img width="1854" height="756" alt="image" src="https://github.com/user-attachments/assets/44ee94ff-3298-466e-b8f2-f42580a9ca85" />
 
@@ -66,17 +70,16 @@ B. Converted remaining non-NG/US records into pending onboarding employees.csv u
 <img width="1854" height="467" alt="image" src="https://github.com/user-attachments/assets/c88edf83-9d6c-41b1-b66f-df5d1113087c" />
 
 C. Open Telegram, search for @BotFather, send /newbot, follow the prompts, and copy the HTTP API Token it gives you. 
-<img width="1440" height="1312" alt="image" src="https://github.com/user-attachments/assets/074f2ac6-b357-4678-9005-be61b054141f" />
-<img width="1440" height="1304" alt="image" src="https://github.com/user-attachments/assets/73a3c47d-3a82-46e8-bf88-cf1f7e20877a" />
+<img width="324" height="280" alt="image" src="https://github.com/user-attachments/assets/1099fcd5-04df-4c4e-93cb-74d3ad6bfec3" />
 
-D. Got ChatID from personal telegram account not the Bot ID. 
-<img width="1298" height="814" alt="image" src="https://github.com/user-attachments/assets/6b0211f7-4967-425e-8ac8-4a1769399ead" />
+D. Got ChatID from userinfo for personal telegram account not the Bot ID. 
+<img width="401" height="270" alt="image" src="https://github.com/user-attachments/assets/37859074-163b-4e02-ad1b-46fc15599978" />
 
 E. Attached the telegram node on n8n, signed in my telegram account using token provided, filled in necessary parameters and executed step
-<img width="1832" height="696" alt="image" src="https://github.com/user-attachments/assets/1020284a-7b0b-4333-a02c-7be29aa912da" />
+<img width="617" height="250" alt="image" src="https://github.com/user-attachments/assets/5801bca6-a88b-47ba-bca1-220ba6118ace" />
 
 F. got the message on telegram after step E executed. 
-<img width="1940" height="1082" alt="image" src="https://github.com/user-attachments/assets/7d581609-ab68-4ce4-b0d3-c6a680a69fed" />
+<img width="374" height="220" alt="image" src="https://github.com/user-attachments/assets/c999cc7c-c84a-4cc6-a4af-41d74a7b0c4f" />
 
 G. opened file downloaded in Numbers on Mac.
 <img width="1940" height="584" alt="image" src="https://github.com/user-attachments/assets/fe603a79-67b5-4b09-bc65-58f01dd47d2d" />
